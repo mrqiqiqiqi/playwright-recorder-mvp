@@ -1,4 +1,4 @@
-// 数字员工任务录制器 · macOS 壳（Apple Silicon）
+// 数字员工蒸馏器 · macOS 壳（Apple Silicon）
 // 产品名、企业名称等不写死在这里：打包时由 branding 配置写入 Info.plist，运行时从 Info.plist 读取。
 //
 // 这里只做四件事，业务全部在 gui/server.js（Node），两端共用：

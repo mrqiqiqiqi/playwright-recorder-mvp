@@ -315,7 +315,7 @@ describe('gui/server.js 本地服务', () => {
     assert.strictEqual(anonApi.status, 403, '本地接口需要会话 Cookie');
     const page = await ctx.get('/__recorder/');
     assert.strictEqual(page.status, 200);
-    assert.ok((await page.text()).includes('数字员工任务录制器'), '界面可访问');
+    assert.ok((await page.text()).includes('数字员工蒸馏器'), '界面可访问');
     const notLoggedIn = await ctx.get('/');
     assert.strictEqual(notLoggedIn.status, 503, '未登录时代理不转发');
     const hostStatus = await new Promise((resolve, reject) => {
@@ -458,7 +458,7 @@ describe('gui/server.js 本地服务', () => {
     assert.strictEqual(refused.status, 403);
     assert.ok(text.includes('示例企业任务录制器'), '拒绝访问的提示里用配置的产品名');
     const html = await (await ctx.get('/__recorder/')).text();
-    assert.ok(html.includes('<title>数字员工任务录制器</title>'), '页面骨架是中性缺省标题，运行时再按配置替换');
+    assert.ok(html.includes('<title>数字员工蒸馏器</title>'), '页面骨架是中性缺省标题，运行时再按配置替换');
     assert.ok(html.includes('请联系管理员'), '页面骨架的支持信息也是中性缺省值');
     const script = await (await ctx.get('/__recorder/app.js')).text();
     assert.ok(script.includes('state.branding'), '界面脚本从状态里取品牌配置');

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 数字员工任务录制器 · macOS 打包脚本（Apple Silicon）
+# 数字员工蒸馏器 · macOS 打包脚本（Apple Silicon）
 #
 # 在 macOS 上运行（本机或云编译的 Mac 机器）。只依赖 Xcode 命令行工具，不需要完整 Xcode：
 #   xcode-select --install        （装一次）
@@ -58,7 +58,7 @@ if [[ -z "$NODE_BIN" ]]; then
   exit 1
 fi
 APP_NAME="$("$NODE_BIN" "$ROOT/branding.js" appName "$ROOT")"
-if [[ -z "$APP_NAME" ]]; then APP_NAME="数字员工任务录制器"; fi
+if [[ -z "$APP_NAME" ]]; then APP_NAME="数字员工蒸馏器"; fi
 
 if [[ ! -d "$ROOT/node_modules/playwright-core" ]]; then
   echo "【错误】依赖未安装：请先在仓库根目录执行 npm ci"

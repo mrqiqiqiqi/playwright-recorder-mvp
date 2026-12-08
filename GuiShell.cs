@@ -1,4 +1,4 @@
-// 数字员工任务录制器 · GUI 薄壳（T-26 · ADR-001：WinForms 薄壳 + Node 单文件）
+// 数字员工蒸馏器 · GUI 薄壳（T-26 · ADR-001：WinForms 薄壳 + Node 单文件）
 // 产品名、企业名称、支持信息、本机数据目录名不写死在代码里：取自程序目录的 branding.json（样例见 branding.example.json）
 // 编译：build-gui.bat（Windows 自带 csc.exe，/target:winexe 双击无控制台窗口；C# 5 语法）
 // 界面：头部（产品名 + 一句话说明）/ 步骤条（① 录制 ② 上传，按状态着色）/
@@ -94,7 +94,7 @@ public class GuiShell : Form
         uploadJs = Path.Combine(projectDir, "upload.js");
         nodeExe = Path.Combine(projectDir, "runtime", "node.exe");
 
-        Text = Brand("appName", "数字员工任务录制器");
+        Text = Brand("appName", "数字员工蒸馏器");
         Icon = MakeIcon();
         FormBorderStyle = FormBorderStyle.Sizable;
         MaximizeBox = true;
@@ -940,7 +940,7 @@ public class GuiShell : Form
             string spec = File.ReadAllText(specPath, Encoding.UTF8);
             string dom = File.ReadAllText(domPath, Encoding.UTF8);
             string summary = "Playwright recording " + lastSpecName;
-        string desc = "由 " + Brand("appName", "数字员工任务录制器") + " 上传（内嵌页面登录态）";
+        string desc = "由 " + Brand("appName", "数字员工蒸馏器") + " 上传（内嵌页面登录态）";
             string js =
                 "(async function(){try{" +
                 "var p=" + JsonStr(remotePath) + ";var segs=p.split('/').map(encodeURIComponent).join('/');" +
@@ -1340,7 +1340,7 @@ public class GuiShell : Form
         {
             DialogResult r = MessageBox.Show(
                 "任务仍在进行中（录制 / 整理脚本 / 上传）。\n退出后不会关闭已打开的浏览器窗口；进行中的任务会在后台继续，但不再显示进度。\n\n确定要退出吗？",
-                Brand("appName", "数字员工任务录制器"),
+                Brand("appName", "数字员工蒸馏器"),
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
             if (r != DialogResult.Yes) { e.Cancel = true; return; }

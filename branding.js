@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_BRANDING = {
-  appName: '数字员工任务录制器',
+  appName: '数字员工蒸馏器',
   companyName: '',
   supportText: 'IT部提供技术支持。使用过程出现兼容/异常请联系管理员。',
   bundleId: 'com.example.task-recorder',
