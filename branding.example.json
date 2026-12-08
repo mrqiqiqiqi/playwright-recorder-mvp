@@ -1,0 +1,8 @@
+{
+  "//": "复制为 branding.json 后按部署环境填写。branding.json 不入库：企业名称、联系人等信息只存在于部署环境，不出现在代码仓库里。",
+  "appName": "数字员工任务录制器",
+  "companyName": "",
+  "supportText": "IT部提供技术支持。使用过程出现兼容/异常请联系管理员。",
+  "bundleId": "com.example.task-recorder",
+  "dataDirName": "TaskRecorder"
+}

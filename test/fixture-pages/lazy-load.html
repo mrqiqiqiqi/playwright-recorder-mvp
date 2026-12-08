@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>fixture · 懒加载页</title>
+</head>
+<body>
+  <h1>懒加载页</h1>
+  <button id="load-btn">加载更多</button>
+  <div id="lazy-zone"><p>初始内容</p></div>
+  <script>
+    let n = 0;
+    document.getElementById('load-btn').addEventListener('click', () => {
+      n += 1;
+      const zone = document.getElementById('lazy-zone');
+      // 模拟异步懒加载：500ms 后才插入内容
+      setTimeout(() => {
+        for (let i = 0; i < 5; i++) {
+          const p = document.createElement('p');
+          p.className = 'lazy-item';
+          p.textContent = `懒加载项 ${n}-${i + 1}`;
+          zone.appendChild(p);
+        }
+        const btn = document.createElement('button');
+        btn.id = 'after-lazy-btn';
+        btn.textContent = '懒加载后按钮';
+        btn.addEventListener('click', () => {
+          const mark = document.createElement('p');
+          mark.id = 'lazy-done';
+          mark.textContent = '懒加载后按钮已点击';
+          zone.appendChild(mark);
+        });
+        zone.appendChild(btn);
+      }, 500);
+    });
+  </script>
+</body>
+</html>

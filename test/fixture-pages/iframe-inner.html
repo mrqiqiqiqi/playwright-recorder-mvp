@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>fixture · iframe 内页</title>
+</head>
+<body>
+  <label>iframe 内输入 <input id="iframe-input" placeholder="iframe 内"></label>
+  <button id="iframe-btn" type="button">iframe 按钮</button>
+  <script>
+    document.getElementById('iframe-btn').addEventListener('click', function () {
+      parent.postMessage('iframe 点击 ' + document.getElementById('iframe-input').value, '*');
+    });
+  </script>
+</body>
+</html>

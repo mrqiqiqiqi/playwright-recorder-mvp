@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>fixture · 导航链页 B</title>
+</head>
+<body>
+  <h1>页面 B</h1>
+  <button id="b-btn" type="button">B 页按钮</button>
+  <p id="b-out">未点击</p>
+  <script>
+    document.getElementById('b-btn').addEventListener('click', () => {
+      document.getElementById('b-out').textContent = 'B 页按钮已点击';
+    });
+  </script>
+</body>
+</html>

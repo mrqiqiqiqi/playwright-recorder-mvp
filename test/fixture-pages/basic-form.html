@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>fixture · 基础表单页</title>
+</head>
+<body>
+  <h1>登录</h1>
+  <form id="login">
+    <label>用户名 <input id="username" name="username" placeholder="请输入用户名"></label><br>
+    <label>密码 <input id="password" name="password" type="password" placeholder="请输入密码"></label><br>
+    <button type="submit" id="submit">登录</button>
+    <button type="button" id="cancel">取消</button>
+  </form>
+  <nav>
+    <a href="#section">锚点链接</a>
+  </nav>
+  <div id="section"><p>结果区域</p></div>
+  <script>
+    document.getElementById('login').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var el = document.getElementById('section');
+      el.innerHTML = '<p>已提交：' + (document.getElementById('username').value || '(空)') + '</p><p id="ok">提交成功</p>';
+    });
+  </script>
+</body>
+</html>

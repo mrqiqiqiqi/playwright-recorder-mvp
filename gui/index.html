@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字员工任务录制器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="segment" role="tablist" aria-label="功能页签">
+      <button type="button" class="seg" role="tab" data-tab="record" aria-selected="true">录制</button>
+      <button type="button" class="seg" role="tab" data-tab="windmill" aria-selected="false">流程固化</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnRecord"><span class="dot" aria-hidden="true"></span>开始录制</button>
+      <button type="button" class="btn" id="btnStop"><span class="square" aria-hidden="true"></span>停止并保存</button>
+      <ol class="steps" id="steps" aria-label="步骤">
+        <li class="step" data-i="0" data-state="0"><span class="num">1</span><span class="label">录制</span></li>
+        <li class="bar" aria-hidden="true"></li>
+        <li class="step" data-i="1" data-state="0"><span class="num">2</span><span class="label">上传</span></li>
+      </ol>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h1>运行状态</h1>
+        <div class="card-tools">
+          <button type="button" class="link" id="btnOpenWindmill" hidden>打开流程平台</button>
+          <button type="button" class="link" id="btnCopy" hidden>复制提示词</button>
+          <button type="button" class="link" id="btnRetry" hidden>重试上传</button>
+        </div>
+      </div>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="row">
+      <span class="k">脚本保存位置</span>
+      <span class="v" id="scriptDir"></span>
+      <button type="button" class="link" id="btnFolder">打开文件夹</button>
+    </div>
+    <div class="row">
+      <span class="k">流程平台：</span>
+      <span class="v" id="windmillState">正在读取配置…</span>
+      <button type="button" class="link" id="btnSettings">设置</button>
+      <button type="button" class="link" id="btnSwitchWs" hidden>切换工作区</button>
+    </div>
+    <div class="support">IT部提供技术支持。使用过程出现兼容/异常请联系管理员。</div>
+  </footer>
+</div>
+
+<div class="overlay" id="loginOverlay" hidden>
+  <form class="dialog" id="loginForm" novalidate>
+    <h2>流程平台设置</h2>
+    <p class="hint" id="loginHint">填写流程平台的实例地址和登录账号，之后会自动登录，不用每次输入。</p>
+    <label class="field">实例地址
+      <input id="fBase" type="text" spellcheck="false" autocomplete="off" placeholder="http://localhost:8095">
+    </label>
+    <label class="field">账号
+      <input id="fEmail" type="text" spellcheck="false" autocomplete="off" placeholder="name@company.com">
+    </label>
+    <label class="field">密码
+      <input id="fPassword" type="password" autocomplete="off" placeholder="请输入登录密码">
+    </label>
+    <label class="field" id="wsField" hidden>工作区
+      <select id="fWorkspace"></select>
+    </label>
+    <p class="error" id="loginError" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="loginCancel">取消</button>
+      <button type="submit" class="btn primary" id="loginSubmit">登录</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="wsOverlay" hidden>
+  <form class="dialog" id="wsForm">
+    <h2>选择工作区</h2>
+    <p class="hint">请选择要切换到的工作区，下次启动会记住：</p>
+    <label class="field">工作区
+      <select id="wsSelect"></select>
+    </label>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="wsCancel">取消</button>
+      <button type="submit" class="btn primary">确定</button>
+    </div>
+  </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

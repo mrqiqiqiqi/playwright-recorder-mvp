@@ -1,0 +1,12 @@
+{
+  "name": "playwright-recorder-mvp",
+  "version": "0.1.0",
+  "description": "Playwright codegen Windows 客户端 MVP（录制→落盘→上传）",
+  "main": "recorder.js",
+  "scripts": {
+    "start": "node recorder.js"
+  },
+  "dependencies": {
+    "playwright": "^1.0.0"
+  }
+}

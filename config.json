@@ -1,0 +1,11 @@
+{
+  "UPLOAD_ENDPOINT": null,
+  "OPERATOR_ID": "placeholder",
+  "SCRIPT_DIR": "%USERPROFILE%\\Documents\\PlaywrightScripts",
+  "UPLOAD_TIMEOUT_MS": 30000,
+  "_comment": {
+    "UPLOAD_ENDPOINT": "上传端点占位，待用户提供后填入 URL（形如 https://xxx/api/scripts）",
+    "OPERATOR_ID": "操作员 ID，随上传四字段之一上报",
+    "SCRIPT_DIR": "录制脚本落盘目录，默认用户 Documents\\PlaywrightScripts"
+  }
+}

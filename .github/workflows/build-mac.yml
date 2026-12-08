@@ -1,0 +1,83 @@
+name: build-mac
+
+# 云编译：在 GitHub 的 Mac 机器上编译并打包 macOS（Apple Silicon）版。
+# 手动触发：Actions → build-mac → Run workflow；打 tag（mac-v*）也会触发。
+# 产物在运行详情页的 Artifacts 里下载。
+#
+# 产品名、企业名称、支持信息来自 branding.json，该文件不入库：这里构建出来的是中性缺省命名的包，
+# 用来验证「能编译、能出包」。正式发包请在带有 branding.json 的环境里运行 mac/app/build.sh。
+#
+# 签名与公证默认不做（需要 Apple 开发者账号）。配好以下仓库 Secrets 后自动启用：
+#   MACOS_CERTIFICATE              开发者证书 .p12 的 base64
+#   MACOS_CERTIFICATE_PASSWORD     .p12 的密码
+#   CODESIGN_IDENTITY              例如 "Developer ID Application: 公司名 (TEAMID)"
+#   NOTARY_PROFILE                 notarytool 凭据的 profile 名（构建时临时导入钥匙串）
+#   NOTARY_KEYCHAIN_PROFILE_JSON   `xcrun notarytool store-credentials` 导出的 JSON（base64）
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "mac-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 安装应用依赖（playwright，纯 JS，平台无关）
+        run: npm ci --omit=dev --ignore-scripts
+
+      - name: 下载包内 Node（darwin-arm64，校验 SHA256）
+        run: |
+          curl -fsSLo node.tar.gz https://nodejs.org/dist/v24.14.1/node-v24.14.1-darwin-arm64.tar.gz
+          echo "25495ff85bd89e2d8a24d88566d7e2f827c6b0d3d872b2cebf75371f93fcb1fe  node.tar.gz" | shasum -a 256 -c -
+          mkdir -p out
+          tar xzf node.tar.gz -C out
+
+      - name: 导入签名证书（未配置则跳过）
+        id: cert
+        env:
+          P12: ${{ secrets.MACOS_CERTIFICATE }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          if [ -z "$P12" ]; then
+            echo "未配置签名证书：产出未签名包"
+            exit 0
+          fi
+          KEYCHAIN="$RUNNER_TEMP/build.keychain-db"
+          security create-keychain -p build "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p build "$KEYCHAIN"
+          echo "$P12" | base64 --decode > cert.p12
+          security import cert.p12 -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security list-keychains -d user -s "$KEYCHAIN" login.keychain
+          security set-key-partition-list -S apple-tool:,apple: -s -k build "$KEYCHAIN"
+
+      - name: 编译并打包 .app
+        env:
+          CODESIGN_IDENTITY: ${{ secrets.CODESIGN_IDENTITY }}
+          NOTARY_PROFILE: ${{ secrets.NOTARY_PROFILE }}
+          NOTARY_KEYCHAIN_PROFILE_JSON: ${{ secrets.NOTARY_KEYCHAIN_PROFILE_JSON }}
+        run: |
+          if [ -n "$NOTARY_KEYCHAIN_PROFILE_JSON" ]; then
+            printf '%s' "$NOTARY_KEYCHAIN_PROFILE_JSON" | base64 --decode > notary.json
+            xcrun notarytool store-credentials "$NOTARY_PROFILE" < notary.json
+          fi
+          # 用 bash 调用：不依赖文件在 Git 里的可执行位（仓库主要在 Windows 上维护）
+          bash mac/app/build.sh --node-dir out/node-v24.14.1-darwin-arm64
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-recorder-macos-arm64
+          path: mac/dist/*.zip
+          if-no-files-found: error

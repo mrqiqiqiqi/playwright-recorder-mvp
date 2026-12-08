@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>fixture · Shadow DOM 页</title>
+</head>
+<body>
+  <h1>Shadow DOM 页</h1>
+  <div id="host"></div>
+  <script>
+    const host = document.getElementById('host');
+    const root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = `
+      <label>shadow 内输入 <input id="shadow-input" placeholder="shadow 内"></label>
+      <button id="shadow-btn" type="button">shadow 按钮</button>
+      <p id="shadow-out">输出区</p>
+    `;
+    root.getElementById('shadow-btn').addEventListener('click', () => {
+      const v = root.getElementById('shadow-input').value || '(空)';
+      root.getElementById('shadow-out').textContent = '点击于 ' + v;
+      host.dispatchEvent(new CustomEvent('shadow-clicked', { bubbles: true, detail: v }));
+    });
+  </script>
+  <p id="light-status">未点击</p>
+  <script>
+    document.getElementById('host').addEventListener('shadow-clicked', (e) => {
+      document.getElementById('light-status').textContent = 'shadow 事件: ' + e.detail;
+    });
+  </script>
+</body>
+</html>

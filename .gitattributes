@@ -1,0 +1,11 @@
+# Store text as LF in the repository; pin checkout line endings for
+# scripts whose interpreters care.
+* text=auto
+
+# cmd.exe batch files must be CRLF (LF-only plus non-ASCII breaks goto/labels)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts must stay LF (CRLF breaks bash on macOS/Linux)
+*.sh text eol=lf
+*.command text eol=lf

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>fixture · iframe 页</title>
+</head>
+<body>
+  <h1>iframe 容器页</h1>
+  <iframe id="inner" src="./iframe-inner.html" width="400" height="200" title="内嵌"></iframe>
+  <p id="status">等待 iframe 消息</p>
+  <script>
+    window.addEventListener('message', function (e) {
+      document.getElementById('status').textContent = '收到: ' + e.data;
+    });
+  </script>
+</body>
+</html>
