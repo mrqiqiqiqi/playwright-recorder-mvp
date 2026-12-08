@@ -2,7 +2,8 @@ name: build-mac
 
 # 云编译：在 GitHub 的 Mac 机器上编译并打包 macOS（Apple Silicon）版。
 # 手动触发：Actions → build-mac → Run workflow；打 tag（mac-v*）也会触发。
-# 产物在运行详情页的 Artifacts 里下载。
+# 产物在运行详情页的 Artifacts 里下载。注意这里是两层：GitHub 会把产物再打成一个 zip，
+# 所以产物名故意取得和应用包不同名，免得解压后出现一个“同名 zip”让人误解。
 #
 # 产品名、企业名称、支持信息来自 branding.json，该文件不入库：这里构建出来的是中性缺省命名的包，
 # 用来验证「能编译、能出包」。正式发包请在带有 branding.json 的环境里运行 mac/app/build.sh。
@@ -78,6 +79,6 @@ jobs:
       - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
-          name: task-recorder-macos-arm64
+          name: macos-build-arm64
           path: mac/dist/*.zip
           if-no-files-found: error

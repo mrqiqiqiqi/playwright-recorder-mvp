@@ -34,7 +34,8 @@ Mac 版不是另写一套，而是把 Windows 版里“壳”和“业务”分�
 
 1. 代码推到 GitHub 仓库。
 2. 仓库页 → Actions → `build-mac` → `Run workflow`（或打一个 `mac-v*` 的 tag）。
-3. 跑完后在该次运行页的 Artifacts 里下载 `task-recorder-macos-arm64`。
+3. 跑完后在该次运行页的 Artifacts 里下载 `macos-build-arm64`（下载到的是 `macos-build-arm64.zip`）。
+   这里是两层压缩：GitHub 自动打的这个 zip 里，装的才是应用包 `task-recorder-macos-arm64.zip`，要再解压一次才得到应用。
 
 仓库：`https://github.com/mrqiqiqiqi/playwright-recorder-mvp`（公开）。首次构建已于 2026-12-07 通过。
 
