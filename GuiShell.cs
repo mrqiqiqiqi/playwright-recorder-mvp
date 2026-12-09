@@ -1012,8 +1012,17 @@ public class GuiShell : Form
     {
         public bool Ok;
         public string Error = "";
+        public bool Network;            // 失败原因是网络（超时 / 证书 / 代理 / 域名解析），不是账号密码
         public List<Cookie> Cookies = new List<Cookie>();
         public List<KeyValuePair<string, string>> Workspaces = new List<KeyValuePair<string, string>>();
+    }
+
+    // 最里层异常的说明：HttpClient 外层只会报"发送请求时出错"，真正原因（超时 / 证书 / 代理 / 域名解析）在 InnerException 里
+    private static string RootError(Exception ex)
+    {
+        Exception e = ex;
+        while (e.InnerException != null) e = e.InnerException;
+        return e.Message;
     }
 
     // 调 Windmill 登录接口拿 session cookie，并拉取该账号可用的工作区列表
@@ -1051,7 +1060,12 @@ public class GuiShell : Form
                 r.Ok = true;
             }
         }
-        catch (Exception ex) { r.Error = ex.Message; }
+        catch (Exception ex)
+        {
+            r.Network = true;
+            // 超时在 .NET Framework 里表现为"任务已取消"，翻译成用户能看懂的说法
+            r.Error = ex is TaskCanceledException ? "连接超时（20 秒内无响应）" : RootError(ex);
+        }
         return r;
     }
 
@@ -1126,7 +1140,9 @@ public class GuiShell : Form
         WindmillLoginResult lr = await WindmillLoginAsync(windmillBase, windmillEmail, windmillPassword);
         if (!lr.Ok)
         {
-            AppendLine("✗ 登录流程平台失败：" + lr.Error + "。请点右下角「设置」更新账号密码。", ClrErr);
+            AppendLine("✗ 登录流程平台失败：" + lr.Error + (lr.Network
+                ? "。请确认本机能打开 " + windmillBase + "（网络 / 代理 / VPN），恢复后点「切换工作区」重试。"
+                : "。请点右下角「设置」更新账号密码。"), ClrErr);
             webView.CoreWebView2.Navigate(windmillBase);
             return;
         }
@@ -1351,6 +1367,9 @@ public class GuiShell : Form
     [STAThread]
     public static void Main()
     {
+        // 本程序用系统自带的 .NET Framework 编译器生成，目标框架为 4.0，默认只启用 SSL3 / TLS 1.0；
+        // 流程平台走 HTTPS 时（如 https:// 域名 + 云负载均衡）要求 TLS 1.2，不显式开启会报"未能创建 SSL/TLS 安全通道"。
+        try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { }
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new GuiShell());
